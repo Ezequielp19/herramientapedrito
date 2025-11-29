@@ -1,0 +1,11 @@
+
+{
+  "name": "instagram-scraper",
+  "version": "1.0.0",
+  "main": "index.html",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

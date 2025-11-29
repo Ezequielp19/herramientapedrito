@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instagram Comment Scraper</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 40px auto; }
+    input { width: 100%; padding: 10px; margin-top: 10px; }
+    button { padding: 10px; margin-top: 10px; width: 100%; cursor: pointer; }
+    pre { background: #eee; padding: 10px; margin-top: 20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+  <h2>Scrapear comentarios de Instagram</h2>
+
+  <input id="url" placeholder="Pegá la URL del post..." />
+
+  <button onclick="scrape()">Extraer comentarios</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function scrape() {
+      const url = document.getElementById("url").value;
+      if (!url) return alert("Pegá la URL!");
+
+      const res = await fetch(`/api/scrape?url=${encodeURIComponent(url)}`);
+      const data = await res.json();
+
+      document.getElementById("output").textContent =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+
+</body>
+</html>
